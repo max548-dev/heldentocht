@@ -27,4 +27,20 @@ class Wezen
 
         Verteller.Zeg($"{Naam} krijgt {schade} schade! ({Hp}/{MaxHp} HP)");
     }
+
+    public void ValAan(Wezen doel)
+    {
+        Verteller.Zeg($"{Naam} gooit de d20...", 1000);
+        int worp = Dobbelsteen.Gooi(20);
+
+        if (worp >= doel.Verdediging)
+        {
+            Verteller.Zeg($"...{worp}! Raak!");
+            doel.KrijgSchade(Dobbelsteen.Gooi(SchadeDobbelsteen));
+        }
+        else
+        {
+            Verteller.Zeg($"...{worp}. Mis!");
+        }
+    }
 }

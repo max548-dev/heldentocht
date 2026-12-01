@@ -12,35 +12,11 @@ while (held.IsLevend() && monster.IsLevend())
     Console.WriteLine("Druk op een toets om aan te vallen...");
     Console.ReadKey(true);
 
-    // Held valt aan
-    Verteller.Zeg($"{held.Naam} gooit de d20...", 1000);
-    int worp = Dobbelsteen.Gooi(20);
-
-    if (worp >= monster.Verdediging)
-    {
-        Verteller.Zeg($"...{worp}! Raak!");
-        monster.KrijgSchade(Dobbelsteen.Gooi(held.SchadeDobbelsteen));
-    }
-    else
-    {
-        Verteller.Zeg($"...{worp}. Mis!");
-    }
+    held.ValAan(monster);
 
     if (!monster.IsLevend()) break;
 
-    // Monster valt aan
-    Verteller.Zeg($"{monster.Naam} gooit de d20...", 1000);
-    worp = Dobbelsteen.Gooi(20);
-
-    if (worp >= held.Verdediging)
-    {
-        Verteller.Zeg($"...{worp}! Raak!");
-        held.KrijgSchade(Dobbelsteen.Gooi(monster.SchadeDobbelsteen));
-    }
-    else
-    {
-        Verteller.Zeg($"...{worp}. Mis!");
-    }
+    monster.ValAan(held);
 
     ronde++;
     Console.WriteLine();
