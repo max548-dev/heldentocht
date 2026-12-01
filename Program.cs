@@ -1,66 +1,60 @@
-﻿while (true)
-{
-    GooiDobbelstenen();
+﻿Held held = new Held("Max", 20, 12, 8);
+Monster monster = new Monster("Goblin", 12, 10, 6);
 
+Verteller.Zeg($"Een {monster.Naam} springt tevoorschijn!", 1200);
+Console.WriteLine();
+
+int ronde = 1;
+
+while (held.IsLevend() && monster.IsLevend())
+{
+    Verteller.Zeg($"--- Ronde {ronde} ---");
+    Console.WriteLine("Druk op een toets om aan te vallen...");
+    Console.ReadKey(true);
+
+    // Held valt aan
+    Verteller.Zeg($"{held.Naam} gooit de d20...", 1000);
+    int worp = Dobbelsteen.Gooi(20);
+
+    if (worp >= monster.Verdediging)
+    {
+        Verteller.Zeg($"...{worp}! Raak!");
+        monster.KrijgSchade(Dobbelsteen.Gooi(held.SchadeDobbelsteen));
+    }
+    else
+    {
+        Verteller.Zeg($"...{worp}. Mis!");
+    }
+
+    if (!monster.IsLevend()) break;
+
+    // Monster valt aan
+    Verteller.Zeg($"{monster.Naam} gooit de d20...", 1000);
+    worp = Dobbelsteen.Gooi(20);
+
+    if (worp >= held.Verdediging)
+    {
+        Verteller.Zeg($"...{worp}! Raak!");
+        held.KrijgSchade(Dobbelsteen.Gooi(monster.SchadeDobbelsteen));
+    }
+    else
+    {
+        Verteller.Zeg($"...{worp}. Mis!");
+    }
+
+    ronde++;
     Console.WriteLine();
-    Console.WriteLine("Enter = opnieuw gooien, andere toets = afsluiten");
-
-    ConsoleKeyInfo toets = Console.ReadKey(true);
-
-    if (toets.Key != ConsoleKey.Enter)
-    {
-        break;
-    }
-
-    Console.Clear();
 }
 
-void GooiDobbelstenen()
+Console.WriteLine();
+if (held.IsLevend())
 {
-   int zijden = VraagDobbelsteen();
-   int aantal = VraagAantal();
-
-   int totaal = 0;
-
-   for (int i = 1; i <= aantal; i++)
-    {
-        int worp = Dobbelsteen.Gooi(zijden);
-        Console.WriteLine($"d{zijden} #{i}: {worp}");
-        totaal += worp;
-    }
-
-    Console.WriteLine($"Totaal: {totaal}");
+    Verteller.Zeg($"{held.Naam} heeft de {monster.Naam} verslagen!");
 }
-
-int VraagDobbelsteen()
+else
 {
-    int[] toegestaan = { 3, 4, 6, 8, 10, 12, 20 };
-
-    while (true)
-    {
-        Console.Write("Welke dobbelsteen wil je gooien? (d3, d4, d6, d8, d10, d12, d20) ");
-        string invoer = (Console.ReadLine() ?? "").Trim().ToLower().TrimStart('d');
-
-        if (int.TryParse(invoer, out int zijden) && toegestaan.Contains(zijden))
-        {
-            return zijden;
-        }
-
-        Console.WriteLine("Kies een geldige dobbelsteen: d3, d4, d6, d8, d10, d12 of d20.");
-    }
+    Verteller.Zeg($"{held.Naam} is gevallen... game over.");
 }
 
-int VraagAantal()
-{
-    while (true)
-    {
-        Console.Write("Hoeveel dobbelstenen wil je gooien? ");
-
-        if (int.TryParse(Console.ReadLine(), out int aantal) && aantal > 0)
-        {
-            return aantal;
-        }
-
-        Console.WriteLine("Dat is geen geldig getal, probeer opnieuw.");
-    }
-}
+Console.WriteLine("Druk op een toets om af te sluiten...");
+Console.ReadKey(true);

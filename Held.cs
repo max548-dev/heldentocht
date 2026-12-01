@@ -4,13 +4,15 @@ class Held
     public int Hp {get; set; }
     public int MaxHp {get; set; }
     public int Verdediging {get; set; }
+    public int SchadeDobbelsteen {get; set; }
 
-    public Held(string naam, int maxHp, int verdediging)
+    public Held(string naam, int maxHp, int verdediging, int schadeDobbelsteen)
     {
         Naam = naam;
         MaxHp = maxHp;
         Hp = maxHp;
         Verdediging = verdediging;
+        SchadeDobbelsteen = schadeDobbelsteen;
     }
 
     public bool IsLevend()
@@ -23,6 +25,6 @@ class Held
         Hp -= schade;
         if (Hp <0) Hp = 0;
 
-        Console.WriteLine($"{Naam} krijgt {schade} schade! ({Hp}/{MaxHp} HP)");
+        Verteller.Zeg($"{Naam} krijgt {schade} schade! ({Hp}/{MaxHp} HP)");
     }
 }
