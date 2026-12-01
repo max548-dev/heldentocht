@@ -1,5 +1,5 @@
 ﻿Held held = new Held("Max", 20, 12, 8);
-Monster monster = new Monster("Goblin", 12, 10, 6);
+Monster monster = MonsterGenerator.Willekeurig();
 
 Verteller.Zeg($"Een {monster.Naam} springt tevoorschijn!", 1200);
 Console.WriteLine();
