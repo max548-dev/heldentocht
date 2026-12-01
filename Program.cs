@@ -24,7 +24,7 @@ void GooiDobbelstenen()
 
    for (int i = 1; i <= aantal; i++)
     {
-        int worp = Random.Shared.Next(1, zijden + 1);
+        int worp = Dobbelsteen.Gooi(zijden);
         Console.WriteLine($"d{zijden} #{i}: {worp}");
         totaal += worp;
     }
