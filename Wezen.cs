@@ -43,4 +43,12 @@ class Wezen
             Verteller.Zeg($"...{worp}. Mis!");
         }
     }
+
+    public void Genees(int hoeveel)
+    {
+        Hp += hoeveel;
+        if (Hp > MaxHp) Hp = MaxHp;
+
+        Verteller.Zeg($"{Naam} herstelt {hoeveel} HP. ({Hp}/{MaxHp} HP)");
+    }
 }
