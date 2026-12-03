@@ -46,9 +46,12 @@ class Wezen
 
     public void Genees(int hoeveel)
     {
+        int oudeHp = Hp;
+
         Hp += hoeveel;
         if (Hp > MaxHp) Hp = MaxHp;
 
-        Verteller.Zeg($"{Naam} herstelt {hoeveel} HP. ({Hp}/{MaxHp} HP)");
+        int hersteld = Hp = oudeHp;
+        Verteller.Zeg($"{Naam} herstelt {hersteld} HP. ({Hp}/{MaxHp} HP)");
     }
 }

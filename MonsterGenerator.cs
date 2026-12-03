@@ -68,4 +68,11 @@ static class MonsterGenerator
                     "Een gnoll met een ketting van tanden om zijn nek springt van een rotsrichel en landt brullend voor je neus.");
         }
     }
+
+    public static Monster Eindbaas()
+    {
+        return new Monster("Minotaurus", 22, 11, 8,
+        "De grond trilt. Uit het donker stampt een enorme minotaurus, zijn bijl over de vloer slepend.",
+        "Een diep gebrul galmt door de kerker. De minotaurus heeft je gevonden.");
+    }
 }

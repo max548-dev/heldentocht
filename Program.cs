@@ -11,10 +11,21 @@ Verteller.Zeg($"{held.Naam} trekt het zwaard en loopt de kerker in...", 1500);
 Console.WriteLine();
 
 int verslagen = 0;
+const int GevechtenTotBaas = 5;
+bool gewonnen = false;
 
 while (held.IsLevend())
 {
-    Monster monster = MonsterGenerator.Willekeurig();
+    bool isBaas = verslagen == GevechtenTotBaas;
+    Monster monster = isBaas ? MonsterGenerator.Eindbaas() : MonsterGenerator.Willekeurig();
+
+    if (isBaas)
+    {
+        Verteller.Zeg($"{held.Naam} komt bij een enorme stenen deur. Hierachter moet het zijn...", 1500);
+        Verteller.Zeg($"{held.Naam} haalt diep adem en verzamelt alle kracht.", 1200);
+        held.Genees(held.MaxHp);
+        Console.WriteLine();
+    }
 
     Verteller.Zeg(monster.WillekeurigeIntro(), 1500);
     Console.WriteLine();
@@ -40,6 +51,13 @@ while (held.IsLevend())
     if (!held.IsLevend()) break;
 
     verslagen++;
+
+    if (isBaas)
+    {
+        gewonnen = true;
+        break;
+    }
+
     Verteller.Zeg($"{held.Naam} heeft de {monster.Naam} verslagen! (totaal: {verslagen})", 1200);
 
     Verteller.Zeg($"{held.Naam} neemt even rust...", 1000);
@@ -52,8 +70,17 @@ while (held.IsLevend())
 }
 
 Console.WriteLine();
-Verteller.Zeg($"{held.Naam} is gevallen... GAME OVER.", 1200);
-Verteller.Zeg($"Je hebt {verslagen} monster(s) verslagen!");
+if (gewonnen)
+{
+    Verteller.Zeg("De minotaurus valt met een dreun op de grond.", 1500);
+    Verteller.Zeg($"{held.Naam} heeft het gedaan! Eikendal is gered!", 1500);
+    Verteller.Zeg("*** GEFELICITEERD, JE HEBT GEWONNEN! ***", 1500);
+}
+else
+{
+    Verteller.Zeg($"{held.Naam} is gevallen... GAME OVER.", 1200);
+    Verteller.Zeg($"Je hebt {verslagen} monster(s) verslagen!");
+}
 
 Console.WriteLine();
 Console.WriteLine("Druk op een toets om af te sluiten...");
