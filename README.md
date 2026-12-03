@@ -54,7 +54,7 @@ Project gestart op **01-12-2026**.
 - [x] Monsters met een eigen introtekst
 - [x] Eindbaas na een vast aantal gevechten, met een overwinningsscherm
 - [x] Kritieke treffers (natuurlijke 20) en missers (natuurlijke 1)
-- [ ] Healing potions
+- [x] Healing potions
 
 **Fase 2: een betere basis**
 - [ ] `Spel`-class die de flow van het spel regelt
@@ -153,7 +153,7 @@ Project started on **01-12-2026**.
 - [x] Monsters with their own intro text
 - [x] End boss after a set number of fights, with a victory screen
 - [x] Critical hits (natural 20) and misses (natural 1)
-- [ ] Healing potions
+- [x] Healing potions
 
 **Phase 2: a better foundation**
 - [ ] `Spel` (game) class that handles the game flow

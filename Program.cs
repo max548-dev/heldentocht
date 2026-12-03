@@ -35,10 +35,23 @@ while (held.IsLevend())
     while (held.IsLevend() && monster.IsLevend())
     {
         Verteller.Zeg($"--- Ronde {ronde} ---");
-        Console.WriteLine("Druk op een toets om aan te vallen...");
-        Console.ReadKey(true);
+        
+        while (true)
+        {
+            Console.WriteLine($"[A] Aanvallen   [D] Drankje drinken ({held.Drankjes} over)");
+            ConsoleKey keuze = Console.ReadKey(true).Key;
 
-        held.ValAan(monster);
+            if (keuze == ConsoleKey.A)
+            {
+                held.ValAan(monster);
+                break;
+            }
+
+            if (keuze == ConsoleKey.D && held.DrinkDrankje())
+            {
+                break;
+            }
+        }
 
         if (!monster.IsLevend()) break;
 
