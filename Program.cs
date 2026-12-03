@@ -1,4 +1,15 @@
-﻿Held held = new Held("Max", 20, 12, 8);
+﻿Verteller.Zeg("Het dorp Eikendal is in rep en roer.", 1200);
+Verteller.Zeg("Elke nacht verdwijnen er mensen, en elke ochtend liggen er sporen naar de oude kerker.", 1500);
+Verteller.Zeg("Niemand durft erheen. Behalve één iemand...", 1500);
+Console.WriteLine();
+
+string naam = VraagNaam();
+Held held = new Held(naam, 20, 12, 8);
+
+Console.WriteLine();
+Verteller.Zeg($"{held.Naam} trekt het zwaard en loopt de kerker in...", 1500);
+Console.WriteLine();
+
 int verslagen = 0;
 
 while (held.IsLevend())
@@ -47,3 +58,19 @@ Verteller.Zeg($"Je hebt {verslagen} monster(s) verslagen!");
 Console.WriteLine();
 Console.WriteLine("Druk op een toets om af te sluiten...");
 Console.ReadKey(true);
+
+string VraagNaam()
+{
+    while (true)
+    {
+        Console.Write("Hoe heet je held? ");
+        string invoer = (Console.ReadLine() ?? "").Trim();
+
+        if (!string.IsNullOrWhiteSpace(invoer))
+        {
+            return invoer;
+        }
+
+        Console.WriteLine("Je held heeft toch wel een naam?");
+    }
+}
