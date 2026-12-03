@@ -53,7 +53,7 @@ Project gestart op **01-12-2026**.
 - [x] Intro waarin je je held een naam geeft
 - [x] Monsters met een eigen introtekst
 - [x] Eindbaas na een vast aantal gevechten, met een overwinningsscherm
-- [ ] Kritieke treffers (natuurlijke 20) en missers (natuurlijke 1)
+- [x] Kritieke treffers (natuurlijke 20) en missers (natuurlijke 1)
 - [ ] Healing potions
 
 **Fase 2: een betere basis**
@@ -152,7 +152,7 @@ Project started on **01-12-2026**.
 - [x] Intro where you name your hero
 - [x] Monsters with their own intro text
 - [x] End boss after a set number of fights, with a victory screen
-- [ ] Critical hits (natural 20) and misses (natural 1)
+- [x] Critical hits (natural 20) and misses (natural 1)
 - [ ] Healing potions
 
 **Phase 2: a better foundation**

@@ -33,7 +33,18 @@ class Wezen
         Verteller.Zeg($"{Naam} gooit de d20...", 1000);
         int worp = Dobbelsteen.Gooi(20);
 
-        if (worp >= doel.Verdediging)
+        if (worp == 1)
+        {
+            Verteller.Zeg("...1! Kritieke misser!");
+            Verteller.Zeg($"{Naam} struikelt en slaat volledig mis.");
+        }
+        else if (worp == 20)
+        {
+            Verteller.Zeg("...20! KRITIEKE TREFFER!");
+            int schade = Dobbelsteen.Gooi(SchadeDobbelsteen) + Dobbelsteen.Gooi(SchadeDobbelsteen);
+            doel.KrijgSchade(schade);
+        }
+        else if (worp >= doel.Verdediging)
         {
             Verteller.Zeg($"...{worp}! Raak!");
             doel.KrijgSchade(Dobbelsteen.Gooi(SchadeDobbelsteen));
