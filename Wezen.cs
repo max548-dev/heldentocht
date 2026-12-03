@@ -51,7 +51,7 @@ class Wezen
         Hp += hoeveel;
         if (Hp > MaxHp) Hp = MaxHp;
 
-        int hersteld = Hp = oudeHp;
+        int hersteld = Hp - oudeHp;
         Verteller.Zeg($"{Naam} herstelt {hersteld} HP. ({Hp}/{MaxHp} HP)");
     }
 }

@@ -8,7 +8,7 @@ Held held = new Held(naam, 20, 12, 8);
 
 Console.WriteLine();
 Verteller.Zeg($"{held.Naam} trekt het zwaard en loopt de kerker in...", 1500);
-Console.WriteLine();
+Verteller.Scheiding();
 
 int verslagen = 0;
 const int GevechtenTotBaas = 5;
@@ -66,10 +66,12 @@ while (held.IsLevend())
     Console.WriteLine();
     Console.WriteLine("Druk op een toets voor het volgende gevecht...");
     Console.ReadKey(true);
-    Console.Clear();
+    
+    Verteller.Scheiding();
 }
 
-Console.WriteLine();
+Verteller.Scheiding();
+
 if (gewonnen)
 {
     Verteller.Zeg("De minotaurus valt met een dreun op de grond.", 1500);
