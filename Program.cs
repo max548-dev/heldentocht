@@ -16,7 +16,7 @@ while (held.IsLevend())
 {
     Monster monster = MonsterGenerator.Willekeurig();
 
-    Verteller.Zeg($"Een {monster.Naam} springt tevoorschijn!", 1200);
+    Verteller.Zeg(monster.WillekeurigeIntro(), 1500);
     Console.WriteLine();
 
     int ronde = 1;
