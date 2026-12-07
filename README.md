@@ -59,7 +59,7 @@ Project gestart op **01-12-2026**.
 **Fase 2: een betere basis**
 - [x] `Spel`-class die de flow van het spel regelt
 - [/] Menu per beurt (aanvallen, Orakel, drankje)
-- [ ] Monsters en hun stats inladen uit JSON
+- [x] Monsters en hun stats inladen uit JSON
 
 **Fase 3: de party**
 - [ ] Rollen met eigen stats: krijger, dief, magiër, genezer
@@ -156,9 +156,9 @@ Project started on **01-12-2026**.
 - [x] Healing potions
 
 **Phase 2: a better foundation**
-- [ ] `Spel` (game) class that handles the game flow
-- [ ] Menu per turn (attack, Oracle, potion)
-- [ ] Load monsters and their stats from JSON
+- [x] `Spel` (game) class that handles the game flow
+- [/] Menu per turn (attack, Oracle, potion)
+- [x] Load monsters and their stats from JSON
 
 **Phase 3: the party**
 - [ ] Roles with their own stats: warrior, rogue, mage, healer
