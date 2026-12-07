@@ -57,8 +57,8 @@ Project gestart op **01-12-2026**.
 - [x] Healing potions
 
 **Fase 2: een betere basis**
-- [ ] `Spel`-class die de flow van het spel regelt
-- [ ] Menu per beurt (aanvallen, Orakel, drankje)
+- [x] `Spel`-class die de flow van het spel regelt
+- [/] Menu per beurt (aanvallen, Orakel, drankje)
 - [ ] Monsters en hun stats inladen uit JSON
 
 **Fase 3: de party**
