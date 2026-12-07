@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Update="monsters.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

@@ -1,9 +1,11 @@
 class Held : Wezen
 {
+    public Rol Rol { get; set; }
     public int Drankjes {get; set; } = 2;
-    public Held(string naam, int maxHp, int verdediging, int schadeDobbelsteen)
-        : base(naam, maxHp, verdediging, schadeDobbelsteen)
+    public Held(string naam, Rol rol)
+        : base(naam, rol.MaxHp, rol.Verdediging, rol.SchadeDobbelsteen)
     {
+        Rol = rol;
     }
 
     public bool DrinkDrankje()

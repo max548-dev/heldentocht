@@ -3,12 +3,15 @@ class Spel
     private const int GevechtenTotBaas = 5;
 
     private readonly Held held;
+    private readonly List<Rol> rollen = DataLader.Laad<List<Rol>>("rollen.json");
     private int verslagen = 0;
 
     public Spel()
     {
         VertelIntro();
-        held = new Held(VraagNaam(), 20, 12, 8);
+        string naam = VraagNaam();
+        Rol rol = KiesRol();
+        held = new Held(naam, rol);
     }
 
     public void Start()
@@ -70,6 +73,33 @@ class Spel
             Console.WriteLine("Je held heeft toch wel een naam?");
         }
     }
+
+    private Rol KiesRol()
+{
+    Console.WriteLine();
+    Console.WriteLine("Kies een rol:");
+
+    for (int i = 0; i < rollen.Count; i++)
+    {
+        Rol rol = rollen[i];
+        Console.WriteLine($"[{i + 1}] {rol.Naam} (HP {rol.MaxHp}, verdediging {rol.Verdediging}, d{rol.SchadeDobbelsteen})");
+        Console.WriteLine($"    {rol.Beschrijving}");
+    }
+
+    while (true)
+    {
+        Console.Write("Jouw keuze: ");
+
+        if (int.TryParse(Console.ReadLine(), out int keuze) && keuze >= 1 && keuze <= rollen.Count)
+        {
+            Rol gekozen = rollen[keuze - 1];
+            Verteller.Zeg($"Je kiest de {gekozen.Naam.ToLower()}.");
+            return gekozen;
+        }
+
+        Console.WriteLine($"Kies een nummer van 1 tot en met {rollen.Count}.");
+    }
+}
 
     private void BereidBaasVoor()
     {

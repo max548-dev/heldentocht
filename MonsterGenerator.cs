@@ -1,17 +1,6 @@
-using System.Text.Json;
-
 static class MonsterGenerator
 {
-    private static readonly MonsterBestand bestand = laad();
-
-    private static MonsterBestand laad()
-    {
-        string pad = Path.Combine(AppContext.BaseDirectory, "monsters.json");
-        string json = File.ReadAllText(pad);
-
-        var opties = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-        return JsonSerializer.Deserialize<MonsterBestand>(json, opties)!;
-    }
+    private static readonly MonsterBestand bestand = DataLader.Laad<MonsterBestand>("monsters.json");
 
     public static Monster Willekeurig()
     {

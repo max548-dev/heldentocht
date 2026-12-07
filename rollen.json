@@ -1,0 +1,46 @@
+[
+  {
+    "naam": "Krijger",
+    "beschrijving": "Kan veel hebben en slaat hard. Staat vooraan als het spannend wordt.",
+    "maxHp": 24,
+    "verdediging": 14,
+    "schadeDobbelsteen": 8,
+    "kracht": 3,
+    "behendigheid": 1,
+    "kennis": 0,
+    "wijsheid": 0
+  },
+  {
+    "naam": "Dief",
+    "beschrijving": "Snel en sluw. Vindt wat anderen missen.",
+    "maxHp": 16,
+    "verdediging": 13,
+    "schadeDobbelsteen": 6,
+    "kracht": 0,
+    "behendigheid": 3,
+    "kennis": 1,
+    "wijsheid": 0
+  },
+  {
+    "naam": "Magiër",
+    "beschrijving": "Kwetsbaar, maar gevaarlijk. Weet dingen die in geen enkel boek meer staan.",
+    "maxHp": 12,
+    "verdediging": 10,
+    "schadeDobbelsteen": 8,
+    "kracht": 0,
+    "behendigheid": 0,
+    "kennis": 3,
+    "wijsheid": 1
+  },
+  {
+    "naam": "Genezer",
+    "beschrijving": "Houdt de rest op de been. Ziet wat anderen over het hoofd zien.",
+    "maxHp": 18,
+    "verdediging": 12,
+    "schadeDobbelsteen": 6,
+    "kracht": 1,
+    "behendigheid": 0,
+    "kennis": 1,
+    "wijsheid": 3
+  }
+]

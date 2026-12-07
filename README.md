@@ -62,7 +62,7 @@ Project gestart op **01-12-2026**.
 - [x] Monsters en hun stats inladen uit JSON
 
 **Fase 3: de party**
-- [ ] Rollen met eigen stats: krijger, dief, magiër, genezer
+- [x] Rollen met eigen stats: krijger, dief, magiër, genezer
 - [ ] Checks: d20 plus bonus tegen een moeilijkheid (8 makkelijk, 12 normaal, 15 moeilijk)
 - [ ] Party van maximaal 4 helden
 - [ ] Gevechten tegen meerdere monsters, met beurtvolgorde en het kiezen van een doelwit
@@ -161,7 +161,7 @@ Project started on **01-12-2026**.
 - [x] Load monsters and their stats from JSON
 
 **Phase 3: the party**
-- [ ] Roles with their own stats: warrior, rogue, mage, healer
+- [x] Roles with their own stats: warrior, rogue, mage, healer
 - [ ] Checks: d20 plus bonus against a difficulty (8 easy, 12 normal, 15 hard)
 - [ ] Party of up to 4 heroes
 - [ ] Fights against multiple monsters, with turn order and target selection
